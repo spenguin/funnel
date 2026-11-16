@@ -32,7 +32,7 @@ class Files extends BaseController
      * @param (int) Campaign Id
      * @param (int) File Type Id - optional
      */
-    public function edit( $campaignId = NULL, $fileTypeId = NULL )
+    public function create( $campaignId = NULL, $fileTypeId = NULL )
     {
         
         if( is_null($campaignId) ) return redirect()->to( site_url() . 'campaign' ); // Not sure about this
@@ -49,6 +49,40 @@ class Files extends BaseController
         $data['campaigns']  = extract_options_array( $campaigns, 'id', 'name' );
 
         return view( 'admin/files/edit', $data);
+    }
+
+    /**
+     * Edit File
+     * @param (int) FileId
+     */    
+    function edit( $fileId = NULL )
+    {
+        if( is_null($fileId) ) return redirect()->to( site_url() . 'campaign' );
+
+        $file   = $this->_mfiles->getFileByFileId($fileId); 
+
+        $filePath = WRITEPATH . 'files/' . $file['name'];  
+        $data['message']    = ''; 
+        
+        if( !file_exists( $filePath ) )
+        {
+            throw  new \CodeIgniter\Exceptions\PageNotFoundException("File not found.");
+        }        
+
+        if( $this->_request->getPost('submit') )
+        {
+            $input = $this->_request->getPost();
+            file_put_contents( $filePath, $input['body'] );
+            $data['message']    = 'file updated';
+        }        
+
+
+        $data['file']       = $file;
+        $data['body']       = file_get_contents($filePath);
+
+        return view( 'admin/files/edit', $data );        
+
+
     }
 
     public function save()

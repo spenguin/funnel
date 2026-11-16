@@ -18,6 +18,7 @@
 <?php echo $this->endSection(); ?>
 
 <?php echo $this->section('content'); ?>
+	<p><a href="<?= base_url('/files/edit/' . $file['id'] ) ?>">Edit</a></p>
 	<?php
 		if( $file['file_type_id'] == 5 ): ?>
     		<div style="width: 600px; margin:0 auto;" ?>

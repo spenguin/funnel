@@ -109,7 +109,8 @@ class Campaigns extends BaseController
 
                 // goto Create Signup File
 
-                return redirect()->to( site_url() . 'files/edit/' . $campaign_id. '/' . '1' ); 
+                // return redirect()->to( site_url() . 'files/edit/' . $campaign_id. '/' . '1' ); 
+                return redirect()->to( site_url() . 'campaigns/details/' . $campaign_id); 
             }
         }
         $data   = [];

@@ -1,7 +1,7 @@
 <?php echo $this->extend('layouts/admin' ); ?>
 
 <?php echo $this->section('title'); ?>
-	Create or Edit File
+	Edit File
 <?php echo $this->endSection(); ?>
 
 <?php echo $this->section('navigation'); ?>
@@ -18,12 +18,11 @@
 <?php echo $this->endSection(); ?>
 
 <?php echo $this->section('content'); ?>
-	<p>Create or Update File</p>
-	<?php echo form_open('files/save'); ?>
-		<?php echo form_dropdown( 'campaignId', $campaigns, $campaignId ); ?>
-		<?php echo form_input( 'subject' ); ?>
-		<?php echo form_dropdown( 'file_type_id', $file_types, $fileTypeId ); ?>
-		<?php echo form_textarea( 'body' ); ?>
+	<p>Update File</p>
+	<p><?php echo $message; ?></p>
+	<?php echo form_open('files/edit/' . $file['id']); ?>
+		<?php //echo form_dropdown( 'file_type_id', $file_types, $fileTypeId ); ?>
+		<?php echo form_textarea( 'body', $body ); ?>
 		<?php echo form_submit( 'submit', 'Submit' ); ?>
 
 	<?php echo form_close(); ?>
