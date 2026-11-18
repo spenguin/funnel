@@ -16,12 +16,12 @@
 	<div class="container"><header class="header">
     <div class="header__wrapper">
         <div class="header__text">
-            <h1>Meanwhile... The Best</h1>
+            <h1>{{title}}</h1>
             <h2>Get <span class="shout">25%</span> off cover price!</h2>
             <p>For £1 now!</p>
         </div>
         <div class="header__image">
-            <img src="https://funnel.dev.weirdspace.xyz/assets/img/meanwhilethebestcover-3d.png" />
+            <img src="https://funnel.dev.weirdspace.xyz/assets/forgetting-to-remember/3d-cover-image.png" />
         </div>
     </div>
 </header>
