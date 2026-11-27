@@ -1,0 +1,12 @@
+{
+    "name": "Funnel (prod)",
+    "host": "ftp.weirdspace.xyz",
+    "protocol": "ftp",
+    "port": 21,
+    "username": "admin@offers.soaringpenguinpress.com",
+    "password": "P455w0rd!0ff3r5ftp",
+    "remotePath": "/",
+    "uploadOnSave": true,
+    "useTempFile": false,
+    "openSsh": false
+}
