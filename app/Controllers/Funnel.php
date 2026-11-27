@@ -73,7 +73,6 @@ class Funnel extends BaseController
             ->setStatusCode(200)
             ->setContentType($mimeType)
             ->setBody($body);
-
     }
 
     
