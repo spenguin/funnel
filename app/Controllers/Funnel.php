@@ -64,12 +64,15 @@ class Funnel extends BaseController
 
         $file       = new \CodeIgniter\Files\File($filePath);
         $mimeType   = $file->getMimeType();
+
+        $body       = file_get_contents($filePath);
+
+        $body       = str_replace( '{{siteUrl}}', site_url(), $body );
         
         return $this->response
             ->setStatusCode(200)
             ->setContentType($mimeType)
-            ->setBody(file_get_contents($filePath));
-
+            ->setBody($body);
     }
 
     
