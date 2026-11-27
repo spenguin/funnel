@@ -53,7 +53,7 @@ class Funnel extends BaseController
             throw new \CodeIgniter\Exceptions\PageNotFoundException($slug);
         }
 
-        $fileData   = $this->_mfiles->getFileByCampaignIdFileType( $campaign['id'], 1 ); 
+        $fileData   = $this->_mfiles->getFileByCampaignIdFileType( $campaign['id'], 1 );
 
         $filePath   = WRITEPATH . 'files/' . $fileData['name'];
 
@@ -118,8 +118,8 @@ class Funnel extends BaseController
         }
         
         // Trigger first email sent
-
-        $emailFile = $this->_mfiles->getNextFileByCampaignIdAndFileId( $campaign['id'], 1 ); 
+        $campaignFiles  = $this->_mfiles->getFilesByCampaignId( $campaign['id'] );
+        $emailFile      = $this->_mfiles->getNextFileByCampaignIdAndFileId( $campaign['id'], $campaignFiles[0]['id'] );
 
 
         $filePath = WRITEPATH . 'files/' . $emailFile['name'];
