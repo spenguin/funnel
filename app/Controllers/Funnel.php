@@ -68,6 +68,7 @@ class Funnel extends BaseController
         $body       = file_get_contents($filePath);
 
         $body       = str_replace( '{{siteUrl}}', site_url(), $body );
+        $body       = str_replace( '{{title}}', $campaign['name'], $body );
         
         return $this->response
             ->setStatusCode(200)
