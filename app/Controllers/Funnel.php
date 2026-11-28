@@ -183,6 +183,7 @@ class Funnel extends BaseController
         $mimeType   = $file->getMimeType();
         $body       = file_get_contents($filePath);
         $body       = str_replace( '{{title}}', $campaign['name'], $body );
+        $body       = str_replace( '{{slug}}', $slug, $body );
 
         if( is_null( $customer ) )
         {
@@ -262,6 +263,7 @@ class Funnel extends BaseController
         $file       = new \CodeIgniter\Files\File($filePath);
         $mimeType   = $file->getMimeType();
         $body       = file_get_contents($filePath);
+        $body       = str_replace( '{{title}}', $campaign['name'], $body );
 
         // if( is_null( $customer ) )
         // {
