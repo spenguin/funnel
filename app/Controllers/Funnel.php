@@ -131,7 +131,13 @@ class Funnel extends BaseController
         }
         
         $subject    = $this->_mfile_meta->getMetaValueByFileIdAndMetaName( $emailFile['id'], 'Subject' ); 
+        $advancedPreviewReaderLink  = $this->_mfile_meta->getMetaValueByFileIdAndMetaName( $emailFile['id'], 'Advanced Preview Reader Link' ); 
+        $specialOfferLink           = $this->_mfile_meta->getMetaValueByFileIdAndMetaName( $emailFile['id'], 'Special Offer Link' ); 
         $body       = file_get_contents($filePath); 
+
+        $body       = str_replace( '{{name}}', $input['name'], $body );
+        $body       = str_replace( '{{advanced-reader-preview-link}}', $advancedPreviewReaderLink, $body );
+        $body       = str_replace( '{{special-offer-llink}}', $specialOfferLink, $body );
         
 
         $email = new Email(); 
