@@ -191,6 +191,8 @@ class Funnel extends BaseController
         $body       = file_get_contents($filePath);
         $body       = str_replace( '{{title}}', $campaign['name'], $body );
         $body       = str_replace( '{{slug}}', $slug, $body );
+        $body       = str_replace( '{{siteUrl}}', site_url(), $body );
+
 
         if( is_null( $customer ) )
         {
